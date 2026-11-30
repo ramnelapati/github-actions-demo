@@ -1,29 +1,17 @@
-name: Python WorkFlow
+name: Hello GitHub Actions
+
 on:
   push:
     branches:
-    - main
+      - main
 
-  jobs:
-    build:
-      runs-on: ubuntu-latest
+jobs:
+  hello:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Checkout Code
-          uses: actions/Checkout@4
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-        - name: Setup Python
-          uses: actions/setup-python@v5
-          with:
-                python-version: '3.11'
-
-        - name: Install Dependencies
-          run:
-              pip install -r requirements.txt
-
-        - name: Install Pytest
-          run: pip install pytest   
-
-        - name: Run Tests
-          run: pytest             
-
+      - name: Print Message
+        run: echo "Hello Ram! GitHub Actions is working successfully."
